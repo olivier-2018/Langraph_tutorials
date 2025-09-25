@@ -1,5 +1,8 @@
 from langchain_core.messages import SystemMessage
 from langchain_openai import ChatOpenAI
+from langchain_openai import ChatOpenAI
+from langchain_ollama.llms import OllamaLLM
+from langchain_ollama.chat_models import ChatOllama
 
 from langgraph.graph import START, StateGraph, MessagesState
 from langgraph.prebuilt import tools_condition, ToolNode
@@ -34,15 +37,22 @@ def divide(a: int, b: int) -> float:
 tools = [add, multiply, divide]
 
 # Define LLM with bound tools
-llm = ChatOpenAI(model="gpt-4o")
-llm_with_tools = llm.bind_tools(tools)
+# llm = ChatOpenAI(model="gpt-4o")
+llama32_llm = ChatOllama(model="llama3.2:3b", temperature=0)
+gptoss_llm = ChatOllama(model="gpt-oss:20b", temperature=0)
+
+llama32_llm_with_tools = llama32_llm.bind_tools(tools)
+gptoss_llm_with_tools = gptoss_llm.bind_tools(tools)
 
 # System message
 sys_msg = SystemMessage(content="You are a helpful assistant tasked with writing performing arithmetic on a set of inputs.")
 
 # Node
+# def assistant(state: MessagesState):
+#    return {"messages": [llm_with_tools.invoke([sys_msg] + state["messages"])]}
 def assistant(state: MessagesState):
-   return {"messages": [llm_with_tools.invoke([sys_msg] + state["messages"])]}
+   return {"messages": [gptoss_llm_with_tools.invoke([sys_msg] + state["messages"])]}
+
 
 # Build graph
 builder = StateGraph(MessagesState)
