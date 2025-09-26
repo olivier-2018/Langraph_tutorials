@@ -1,6 +1,5 @@
 from langchain_core.messages import SystemMessage
 from langchain_openai import ChatOpenAI
-from langchain_openai import ChatOpenAI
 from langchain_ollama.llms import OllamaLLM
 from langchain_ollama.chat_models import ChatOllama
 
@@ -51,7 +50,7 @@ sys_msg = SystemMessage(content="You are a helpful assistant tasked with writing
 # def assistant(state: MessagesState):
 #    return {"messages": [llm_with_tools.invoke([sys_msg] + state["messages"])]}
 def assistant(state: MessagesState):
-   return {"messages": [gptoss_llm_with_tools.invoke([sys_msg] + state["messages"])]}
+   return {"messages": [llama32_llm_with_tools.invoke([sys_msg] + state["messages"])]}
 
 
 # Build graph
